@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-black: #0a0908;
+  --color-surface: #111010;
+  --color-surface-2: #181716;
+  --color-off-white: #f5f0e8;
+  --color-cream: #ede8dc;
+  --color-gold: #c49a3c;
+  --color-gold-light: #e8c46a;
+  --color-muted: #8a8278;
+  --color-muted-dark: #5c574f;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Syne", system-ui, sans-serif;
+  --font-body: "Crimson Pro", Georgia, serif;
+}
+
+:root {
+  --gold: #c49a3c;
+  --gold-light: #e8c46a;
+  --gold-dim: rgba(196,154,60,0.15);
+  --border: rgba(245,240,232,0.08);
+  --border-gold: rgba(196,154,60,0.22);
+  --ease: cubic-bezier(0.4,0,0.2,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: #0a0908; color: #f5f0e8; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: #c49a3c; color: #0a0908; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0a0908; }
+::-webkit-scrollbar-thumb { background: #c49a3c; border-radius: 2px; }
+
+/* Section tag */
+.section-tag {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-tag::after {
+  content: ''; flex: 1; height: 1px;
+  background: var(--border);
+}
+
+/* Gold bar bottom */
+.gold-bar::after {
+  content: ''; display: block;
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: var(--gold);
+}
+
+/* Input / Textarea / Select */
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  background: #181716;
+  border: 1px solid var(--border);
+  color: #f5f0e8;
+  padding: 12px 15px;
+  font-family: var(--font-syne), system-ui, sans-serif;
+  font-size: 14px;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--gold); }
+.form-input::placeholder, .form-textarea::placeholder { color: #5c574f; }
+.form-textarea { resize: vertical; line-height: 1.6; }
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8278' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+/* Prose styles for blog/case study content */
+.prose-of {
+  font-family: var(--font-crimson), Georgia, serif;
+  font-size: 18px; color: #bdb5ab; line-height: 1.9;
+}
+.prose-of h2 { font-family: var(--font-cormorant), Georgia, serif; font-size: 32px; font-weight: 600; color: #f5f0e8; margin: 36px 0 16px; line-height: 1.2; }
+.prose-of h3 { font-family: var(--font-cormorant), Georgia, serif; font-size: 24px; font-weight: 600; color: #f5f0e8; margin: 28px 0 12px; }
+.prose-of p { margin-bottom: 20px; }
+.prose-of strong { color: #f5f0e8; font-weight: 600; }
+.prose-of ul, .prose-of ol { padding-left: 24px; margin-bottom: 20px; }
+.prose-of li { margin-bottom: 8px; }
+.prose-of blockquote { border-left: 3px solid var(--gold); padding: 16px 24px; margin: 28px 0; background: rgba(196,154,60,0.04); font-style: italic; color: #ede8dc; }
+
+/* Fade in animation */
+@keyframes fadeup {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fadeup 0.65s var(--ease) forwards; }
+
+/* Ensure custom property shorthand works in tailwind */
+.bg-surface { background-color: var(--surface, #111010); }
+.bg-surface-2 { background-color: var(--surface2, #181716); }
+.hover\:bg-surface:hover { background-color: var(--surface, #111010); }
+.text-gold { color: var(--gold); }
+.hover\:text-gold:hover { color: var(--gold); }
+.border-gold { border-color: var(--border-gold); }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* Gold glow on hover for interactive elements */
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196,154,60,0); }
+  50% { box-shadow: 0 0 0 6px rgba(196,154,60,0.12); }
+}
+.gold-pulse:hover { animation: goldPulse 1.5s ease-in-out infinite; }
